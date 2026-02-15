@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Chinnu 🐻</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #000000, #1a001f);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #startBtn {
+      padding: 18px 45px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      transition: 0.3s ease;
+    }
+
+    #startBtn:hover {
+      transform: scale(1.05);
+      background: #ff2e5f;
+    }
+
+    #videoContainer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: black;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Happy Birthday Chinnu 🐻</h1>
+
+  <button id="startBtn">Click for Surprise 🎁</button>
+
+  <div id="videoContainer">
+    <video id="birthdayVideo">
+      <source src="surprise.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <script>
+    const button = document.getElementById("startBtn");
+    const videoContainer = document.getElementById("videoContainer");
+    const video = document.getElementById("birthdayVideo");
+
+    button.addEventListener("click", function () {
+      document.querySelector("h1").style.display = "none";
+      button.style.display = "none";
+      videoContainer.style.display = "block";
+      video.play();
+    });
+  </script>
+
+</body>
+</html>
